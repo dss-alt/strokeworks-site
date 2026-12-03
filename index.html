@@ -86,6 +86,7 @@
   .steps b { font-size:18px; }
   .steps p { margin:0; color:var(--muted); font-size:15px; flex:1; }
   .steps .btn { align-self:flex-start; }
+  .steps .step-help { font-size:13px; flex:0; }
   .hint { color:var(--muted); font-size:15px; margin:16px 0 0; }
 
   .perk { display:grid; grid-template-columns:auto 1fr; gap:20px; align-items:center; background:var(--navy); color:#F3F7FA; border-radius:22px; padding:26px 28px; margin-top:20px; }
@@ -174,7 +175,8 @@
         <li><b>Become a tester</b><p>Tap “Become a tester”. If it isn't ready yet, give it a few minutes after step 1.</p>
           <a class="btn small" href="https://play.google.com/apps/testing/com.strokeworks.app">Become a tester</a></li>
         <li><b>Install and paddle</b><p>Install from the Play Store like any app. Updates arrive by themselves.</p>
-          <a class="btn small" href="https://play.google.com/store/apps/details?id=com.strokeworks.app">Get it on Play</a></li>
+          <a class="btn small" id="get-on-play" href="https://play.google.com/store/apps/details?id=com.strokeworks.app">Get it on Play</a>
+          <p class="step-help">Blank or “not found”? Give it up to an hour after step 2, and check your Play Store uses the same Google account. On a computer? Open this page on your phone.</p></li>
       </ol>
       <p class="hint">Please keep it installed for 14 days: Google needs 12 testers to stay that long before the app can go public. Tell us what's wrong or missing from Settings › App › Send feedback in the app.</p>
     </div>
@@ -220,5 +222,16 @@
 
   <footer><a href="./">Strokeworks</a> · <a href="help.html">Help</a> · <a href="terms.html">Terms of use</a> · <a href="privacy.html">Privacy policy</a> · <a href="mailto:hello@strokeworks.app">hello@strokeworks.app</a></footer>
 </main>
+<script>
+// On Android, open the full Play Store app instead of Chrome's quick-install
+// pop-up, which shows a blank panel while a new tester's access is still syncing.
+(function () {
+  if (!/Android/i.test(navigator.userAgent)) return;
+  var a = document.getElementById('get-on-play');
+  if (!a) return;
+  var web = 'https://play.google.com/store/apps/details?id=com.strokeworks.app';
+  a.href = 'intent://details?id=com.strokeworks.app#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
+})();
+</script>
 </body>
 </html>
