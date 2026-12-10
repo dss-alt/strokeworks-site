@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Strokeworks admin</title>
+<link rel="icon" href="press/icon-512.png">
+<style>
+  :root { --bg:#F5F8F9; --card:#FFFFFF; --ink:#0A2540; --muted:#3E5A73; --line:#D6E0E6; --teal:#0B7A6D; --cta:#FF6A13; --bar:#0B7A6D; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#061423; --card:#0E2236; --ink:#F3F7FA; --muted:#A9BBCB; --line:#1E3550; --teal:#2EE6C9; --bar:#2EE6C9; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:1.6rem; margin:0 0 2px; }
+  h2 { font-size:1.05rem; margin:28px 0 8px; }
+  .muted { color:var(--muted); font-size:.9rem; }
+  button { font:inherit; font-weight:600; border:0; border-radius:10px; padding:10px 18px; background:var(--cta); color:#1F0A00; cursor:pointer; }
+  button.quiet { background:transparent; color:var(--teal); padding:6px 0; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin-top:16px; }
+  .tile { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+  .tile b { display:block; font-size:2.2rem; line-height:1.1; font-variant-numeric:tabular-nums; }
+  .tile span { color:var(--muted); font-size:.9rem; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  td, th { padding:6px 12px; text-align:left; border-bottom:1px solid var(--line); font-variant-numeric:tabular-nums; }
+  th { color:var(--muted); font-weight:600; font-size:.85rem; }
+  tr:last-child td { border-bottom:0; }
+  td.n { text-align:right; width:4em; }
+  .barcell { width:55%; }
+  .bar { height:12px; background:var(--bar); border-radius:3px; min-width:2px; }
+  #error { color:#C62828; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+<h1>Strokeworks testers, live</h1>
+<p class="muted">Counted from the app itself, within a few minutes of a phone opening it. Play Console's numbers run about two days behind.</p>
+
+<div id="signedOut">
+  <p><button id="signIn">Sign in with Google</button></p>
+</div>
+
+<div id="signedIn" hidden>
+  <p class="muted"><span id="who"></span> · <span id="updated">Loading…</span> · <button class="quiet" id="refresh">Refresh</button> · <button class="quiet" id="signOut">Sign out</button></p>
+  <p id="error" hidden></p>
+
+  <div class="tiles">
+    <div class="tile"><b id="today">–</b><span>phones opened the app today</span></div>
+    <div class="tile"><b id="week">–</b><span>in the last 7 days</span></div>
+    <div class="tile"><b id="month">–</b><span>in the last 30 days</span></div>
+    <div class="tile"><b id="ever">–</b><span>phones ever (since v0.103)</span></div>
+    <div class="tile"><b id="sharers">–</b><span>phones that shared a session</span></div>
+  </div>
+
+  <h2>Phones opening the app, last 14 days</h2>
+  <table><thead><tr><th>Day</th><th class="n">Phones</th><th class="n">New</th><th class="barcell"></th></tr></thead><tbody id="days"></tbody></table>
+
+  <h2>App versions, last 7 days</h2>
+  <table><thead><tr><th>Version code</th><th class="n">Phones</th></tr></thead><tbody id="versions"></tbody></table>
+
+  <p class="muted">A phone counts once a day it opens the app, on any network. Installs that were never opened can't be counted. Phones on versions before 0.103 (code 149) only show up if they shared a session. Days are each phone's own date.</p>
+</div>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+// Firebase web config: these values identify the project and are meant to be public. Access is
+// controlled by the Storage rules, which let only the admin's Google account list anything.
+const BUCKET = "strokeworks-b087d.firebasestorage.app";
+const app = initializeApp({
+  apiKey: "AIzaSyDtrEfL1F2gcFNqJx2xkmHyjsI9RShqCLI",
+  authDomain: "strokeworks-b087d.firebaseapp.com",
+  projectId: "strokeworks-b087d",
+  storageBucket: BUCKET,
+});
+const auth = getAuth(app);
+const $ = (id) => document.getElementById(id);
+
+$("signIn").onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch((e) => alertError(e.message));
+$("signOut").onclick = () => signOut(auth);
+$("refresh").onclick = () => load();
+
+let timer = null;
+onAuthStateChanged(auth, (user) => {
+  $("signedOut").hidden = !!user;
+  $("signedIn").hidden = !user;
+  clearInterval(timer);
+  if (!user) return;
+  $("who").textContent = user.email;
+  load();
+  timer = setInterval(load, 60_000);
+});
+
+function alertError(msg) { $("error").textContent = msg; $("error").hidden = !msg; }
+
+// Every object name under a prefix, through Firebase Storage's REST list (the rules apply).
+async function list(prefix) {
+  const token = await auth.currentUser.getIdToken();
+  const names = [];
+  let page = "";
+  do {
+    const url = `https://firebasestorage.googleapis.com/v0/b/${BUCKET}/o?prefix=${encodeURIComponent(prefix)}&maxResults=1000` + (page ? `&pageToken=${encodeURIComponent(page)}` : "");
+    const r = await fetch(url, { headers: { Authorization: `Firebase ${token}` } });
+    if (r.status === 403) throw new Error("This Google account isn't allowed to see the counts.");
+    if (!r.ok) throw new Error(`Firebase said ${r.status} listing ${prefix}`);
+    const j = await r.json();
+    for (const it of j.items || []) names.push(it.name);
+    page = j.nextPageToken || "";
+  } while (page);
+  return names;
+}
+
+const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const daysAgo = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return iso(d); };
+
+async function load() {
+  try {
+    const [active, sessions] = await Promise.all([list("active/"), list("sessions/")]);
+    // active/<day>/<uid>_<code>.json
+    const byDay = new Map();      // day -> Set(uid)
+    const firstSeen = new Map();  // uid -> earliest day
+    const latest = new Map();     // uid -> { day, code }
+    for (const name of active) {
+      const m = name.match(/^active\/(\d{4}-\d{2}-\d{2})\/(.+)_(\d+)\.json$/);
+      if (!m) continue;
+      const [, day, uid, code] = m;
+      if (!byDay.has(day)) byDay.set(day, new Set());
+      byDay.get(day).add(uid);
+      if (!firstSeen.has(uid) || day < firstSeen.get(uid)) firstSeen.set(uid, day);
+      const l = latest.get(uid);
+      if (!l || day > l.day || (day === l.day && +code > +l.code)) latest.set(uid, { day, code });
+    }
+    const since = (n) => { const from = daysAgo(n - 1); const s = new Set(); for (const [d, u] of byDay) if (d >= from) u.forEach((x) => s.add(x)); return s; };
+    $("today").textContent = (byDay.get(daysAgo(0))?.size) ?? 0;
+    $("week").textContent = since(7).size;
+    $("month").textContent = since(30).size;
+    $("ever").textContent = firstSeen.size;
+    // sessions/<uid>/<session>.zip; the team's test upload is dated 2000.
+    const sharers = new Set(sessions.filter((n) => !n.includes("/2000-")).map((n) => n.split("/")[1]));
+    $("sharers").textContent = sharers.size;
+
+    const rows = [];
+    let max = 1;
+    for (let i = 0; i < 14; i++) max = Math.max(max, byDay.get(daysAgo(i))?.size ?? 0);
+    for (let i = 0; i < 14; i++) {
+      const day = daysAgo(i);
+      const n = byDay.get(day)?.size ?? 0;
+      let fresh = 0; for (const d of firstSeen.values()) if (d === day) fresh++;
+      const label = i === 0 ? "Today" : new Date(day + "T12:00").toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" });
+      rows.push(`<tr><td>${label}</td><td class="n">${n}</td><td class="n">${fresh || ""}</td><td class="barcell"><div class="bar" style="width:${(100 * n) / max}%"></div></td></tr>`);
+    }
+    $("days").innerHTML = rows.join("");
+
+    const week = since(7), versions = new Map();
+    for (const uid of week) { const c = latest.get(uid).code; versions.set(c, (versions.get(c) || 0) + 1); }
+    $("versions").innerHTML = [...versions].sort((a, b) => b[0] - a[0]).map(([c, n]) => `<tr><td>${c}</td><td class="n">${n}</td></tr>`).join("") || `<tr><td colspan="2" class="muted">None yet</td></tr>`;
+
+    alertError("");
+    $("updated").textContent = "Updated " + new Date().toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }) + ", refreshes every minute";
+  } catch (e) {
+    alertError(e.message);
+    $("updated").textContent = "Not loaded";
+  }
+}
+</script>
+</body>
+</html>
