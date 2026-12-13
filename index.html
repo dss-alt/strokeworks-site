@@ -51,7 +51,8 @@
   .btn.small { font-size:16px; padding:11px 18px; min-height:44px; }
   .hero-phone { justify-self:center; width:min(300px, 100%); }
 
-  .phone { border-radius:30px; border:7px solid #0B1A2A; background:#0B1A2A; box-shadow:0 18px 40px rgba(6,20,35,.28); overflow:hidden; aspect-ratio:1170/2532; }
+  .phone { border-radius:30px; border:7px solid #0B1A2A; background:#0B1A2A; box-shadow:0 18px 40px rgba(6,20,35,.28); overflow:hidden; aspect-ratio:640/1391; }
+  .phone picture { display:block; height:100%; }
   .phone img { display:block; width:100%; height:100%; object-fit:cover; object-position:top; }
 
   section { padding:56px 0 0; }
@@ -61,7 +62,6 @@
   /* Screens: a swipeable row on phones, a grid on wide screens. */
   .screens { display:grid; grid-template-columns:repeat(4, 1fr); gap:20px; }
   .screens figure { margin:0; }
-  .phone-only { display:none; }
   .screens figcaption { margin-top:12px; font-weight:800; }
   .screens figcaption span { display:block; font-weight:400; color:var(--muted); font-size:15px; }
 
@@ -78,7 +78,8 @@
   .shot figcaption b { color:var(--ink); }
 
   /* Join: three numbered steps. */
-  .join { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:28px; margin-top:8px; }
+  .join { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:20px; margin-top:8px; }
+  .join .steps { margin-top:0; }
   .steps { list-style:none; margin:20px 0 0; padding:0; display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; counter-reset:s; }
   .steps li { counter-increment:s; border:1px solid var(--line); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:8px; }
   .steps li::before { content:counter(s); width:34px; height:34px; border-radius:50%; background:var(--navy); color:var(--teal-bright); font:800 18px/34px Manrope, sans-serif; text-align:center; }
@@ -95,6 +96,17 @@
   .perk p { margin:0; color:#C9D6E2; }
   .perk b { color:#fff; }
 
+  /* A real paddle: the chase video beside its numbers. */
+  .ride { display:grid; grid-template-columns:minmax(0, 420px) 1fr; gap:32px; align-items:center; background:var(--navy); color:#F3F7FA; border-radius:22px; padding:28px; }
+  .ride video { display:block; width:100%; height:auto; aspect-ratio:4/5; border-radius:16px; background:#0B1A2A; }
+  .ride h2 { color:#F3F7FA; }
+  .ride p { color:#C9D6E2; margin:0 0 18px; }
+  .ride-stats { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin:0 0 18px; padding:0; list-style:none; }
+  .ride-stats li { border:1.5px solid var(--navy-line); border-radius:14px; padding:10px 12px; font-size:13px; color:#C9D6E2; }
+  .ride-stats b { display:block; font:800 italic 30px/1 "Barlow Condensed", Manrope, sans-serif; color:#fff; }
+  .ride-stats .best b { color:var(--cta); }
+  .ride .pro-tag { font-size:11px; font-weight:800; color:var(--cta); border:1.5px solid var(--cta); border-radius:5px; padding:0 5px; vertical-align:2px; }
+  .ride .credit { font-size:13px; color:#8FA6BA; margin:0; }
   details { border-bottom:1px solid var(--line); padding:14px 0; }
   summary { font-weight:800; cursor:pointer; list-style:none; display:flex; justify-content:space-between; gap:12px; }
   summary::after { content:"+"; color:var(--teal); font-size:22px; line-height:1; }
@@ -108,11 +120,13 @@
     .hero-phone { display:none; }
     .hero::after { width:50px; right:-6px; opacity:.55; }
     .screens { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-inline:16px; margin:0 -16px; padding:0 16px 12px; }
-    .phone-only { display:block; }
     .screens figure { flex:0 0 62%; scroll-snap-align:start; }
     .features, .steps, .pair { grid-template-columns:1fr; }
     .join { padding:12px; } .join .steps { margin-top:0; }
     .perk { grid-template-columns:1fr; gap:8px; padding:22px; }
+    .ride { grid-template-columns:1fr; gap:20px; padding:16px; }
+    .ride-stats { grid-template-columns:1fr 1fr; }
+    .ride-stats b { font-size:26px; }
   }
   @media (min-width: 861px) and (max-width: 1000px) { .features { grid-template-columns:repeat(2, 1fr); } }
 </style>
@@ -141,7 +155,7 @@
         <a class="btn" href="#join">Join the test</a>
         <p class="iphone-note">Got an iPhone? <a href="https://docs.google.com/forms/d/e/1FAIpQLSeGx-EYKd28dH553weSQObnoAF28xfjt97OgeJ075WxYqJkZA/viewform">Join the iPhone waitlist</a></p>
       </div>
-      <div class="hero-phone phone"><img src="img/t-live.jpg" alt="Live screen: 10.4 km/h, 48 strokes a minute, heart rate 152, and the last three strokes"></div>
+      <div class="hero-phone phone"><img src="img/s-live-dark.jpg" alt="Live screen 35 minutes into a paddle: 10.7 km/h, 52 strokes a minute, push 78 and the last three strokes" width="640" height="1391"></div>
     </div>
   </div>
 </header>
@@ -152,16 +166,35 @@
     <h2 id="screens" class="display">On the water and after</h2>
     <p class="lead">Numbers big enough to read in the sun with water on the screen. Swipe for another screen, or use the volume keys.</p>
     <div class="screens">
-      <figure><div class="phone"><img src="img/t-ready.jpg" alt="Home screen: pick a boat, a session and a screen, then Start" loading="lazy"></div>
-        <figcaption>Open, tap Start<span>Your boat and screen are remembered.</span></figcaption></figure>
-      <figure class="phone-only"><div class="phone"><img src="img/t-live.jpg" alt="Live speed and stroke rate" loading="lazy"></div>
-        <figcaption>Live speed and rate<span>Plus push, heart rate and voice calls.</span></figcaption></figure>
-      <figure><div class="phone"><img src="img/t-plan.jpg" alt="A plan in progress: work piece 3 of 8, 420 m to go" loading="lazy"></div>
-        <figcaption>Train to a plan<span>8 × 1 km, timed and counted for you.</span></figcaption></figure>
-      <figure><div class="phone"><img src="img/t-summary.jpg" alt="Session summary with a speed-coloured route map and totals" loading="lazy"></div>
-        <figcaption>See every paddle<span>Map, charts, splits and bests.</span></figcaption></figure>
-      <figure><div class="phone"><img src="img/t-share.jpg" alt="A share picture: 13.93 km with a glowing route, time, speed and rate" loading="lazy"></div>
-        <figcaption>Share it<span>Pictures and flyby videos for your story.</span></figcaption></figure>
+      <figure><div class="phone"><picture><source media="(prefers-color-scheme: dark)" srcset="img/s-live-dark.jpg"><img src="img/s-live-light.jpg" alt="Live screen: 10.7 km/h and 52 strokes a minute in big numbers, with the last three strokes drawn underneath" width="640" height="1391" loading="lazy"></picture></div>
+        <figcaption>Live speed and rate<span>Big numbers, push, heart rate and voice calls.</span></figcaption></figure>
+      <figure><div class="phone"><picture><source media="(prefers-color-scheme: dark)" srcset="img/s-overview-dark.jpg"><img src="img/s-overview-light.jpg" alt="Session summary: route map coloured by speed with kilometre markers, 13.84 km in 1:28:16, 9.4 km/h average, 48 spm" width="640" height="1391" loading="lazy"></picture></div>
+        <figcaption>See every paddle<span>Map, totals, splits and bests.</span></figcaption></figure>
+      <figure><div class="phone"><picture><source media="(prefers-color-scheme: dark)" srcset="img/s-charts-dark.jpg"><img src="img/s-charts-light.jpg" alt="Charts: speed with speed through the water, the tide helping or against, stroke rate and push across the session" width="640" height="1391" loading="lazy"></picture></div>
+        <figcaption>Charts that explain it<span>Speed, tide, rate and push, side by side.</span></figcaption></figure>
+      <figure><div class="phone"><picture><source media="(prefers-color-scheme: dark)" srcset="img/s-strokes-dark.jpg"><img src="img/s-strokes-light.jpg" alt="Stroke stats: 3.34 m per stroke, push 59, 96% consistency, and a chart of rate against speed" width="640" height="1391" loading="lazy"></picture></div>
+        <figcaption>Every stroke counted<span>Distance per stroke, push and consistency.</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="ride-h">
+    <div class="ride">
+      <video id="ride-video" src="img/harbour-chase.mp4" poster="img/harbour-chase-poster.jpg" muted loop playsinline preload="none" width="720" height="900"
+        aria-label="Chase video of a 13.8 km evening paddle from Pilot Bay, round the tip of Matakana Island and up the harbour, with distance, time, speed and stroke rate counting up as the boat goes"></video>
+      <div>
+        <h2 id="ride-h" class="display">One real paddle</h2>
+        <p>An evening OC1 paddle on Tauranga Harbour: out of Pilot Bay under Mauao, round the tip of Matakana Island and up the channel. Every number here is as calculated in the app, from the phone on the deck.</p>
+        <ul class="ride-stats">
+          <li><b>13.84 km</b>distance</li>
+          <li><b>1:28:16</b>time</li>
+          <li><b>9.4 km/h</b>average speed</li>
+          <li><b>48 spm</b>average rate</li>
+          <li><b>6:41 pm</b>start, 17 Oct</li>
+          <li class="best"><b>5:31</b>best 1 km</li>
+        </ul>
+        <p>The video is the app's chase-camera flyby <span class="pro-tag">PRO</span>, made on the phone from the session, ready for your story.</p>
+        <p class="credit">Imagery: LINZ aerial photos (CC BY 4.0); open sea contains modified Copernicus Sentinel-2 data (2025). Elevation: Mapzen Terrain Tiles.</p>
+      </div>
     </div>
   </section>
 
@@ -175,8 +208,8 @@
         <li><b>Become a tester</b><p>Tap “Become a tester”. If it isn't ready yet, give it a few minutes after step 1.</p>
           <a class="btn small" href="https://play.google.com/apps/testing/com.strokeworks.app">Become a tester</a></li>
         <li><b>Install and paddle</b><p>Install from the Play Store like any app. Updates arrive by themselves.</p>
-          <a class="btn small" id="get-on-play" href="https://play.google.com/store/apps/details?id=com.strokeworks.app">Get it on Play</a>
-          <p class="step-help">Blank or “not found”? Give it up to an hour after step 2, and check your Play Store uses the same Google account. On a computer? Open this page on your phone.</p></li>
+          <p class="step-help">Blank or “not found”? Give it up to an hour after step 2, and check your Play Store uses the same Google account. On a computer? Open this page on your phone.</p>
+          <a class="btn small" id="get-on-play" href="https://play.google.com/store/apps/details?id=com.strokeworks.app">Get it on Play</a></li>
       </ol>
       <p class="hint">Please keep it installed for 14 days: Google needs 12 testers to stay that long before the app can go public. Tell us what's wrong or missing from Settings › App › Send feedback in the app.</p>
     </div>
@@ -232,6 +265,17 @@
   if (!a) return;
   var web = 'https://play.google.com/store/apps/details?id=com.strokeworks.app';
   a.href = 'intent://details?id=com.strokeworks.app#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
+})();
+</script>
+<script>
+// Play the paddle video only while it's on screen, and not at all for people who'd rather not see motion.
+(function () {
+  var v = document.getElementById('ride-video');
+  if (!v) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { v.controls = true; return; }
+  new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { v.play().catch(function () { v.controls = true; }); } else { v.pause(); } });
+  }, { threshold: 0.35 }).observe(v);
 })();
 </script>
 </body>
