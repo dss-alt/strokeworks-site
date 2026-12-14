@@ -28,6 +28,15 @@
   td.n { text-align:right; width:4em; }
   .barcell { width:55%; }
   .bar { height:12px; background:var(--bar); border-radius:3px; min-width:2px; }
+  .chart { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 12px 6px; }
+  .chart svg { display:block; width:100%; height:auto; overflow:visible; }
+  .chart text { fill:var(--muted); font-size:11px; font-variant-numeric:tabular-nums; }
+  .chart .grid { stroke:var(--line); stroke-width:1; }
+  .chart .daily { fill:var(--bar); opacity:.35; }
+  .chart .total { fill:none; stroke:var(--cta); stroke-width:2.5; stroke-linejoin:round; }
+  .chart .dot { fill:var(--cta); }
+  .legend { display:flex; gap:18px; font-size:.85rem; color:var(--muted); margin:4px 4px 0; }
+  .legend i { display:inline-block; width:14px; height:10px; border-radius:2px; margin-right:6px; vertical-align:middle; }
   #error { color:#C62828; }
   [hidden] { display:none !important; }
 </style>
@@ -53,13 +62,19 @@
     <div class="tile"><b id="sharers">–</b><span>phones that shared a session</span></div>
   </div>
 
+  <h2>Installs over time</h2>
+  <div class="chart">
+    <svg id="installs" viewBox="0 0 720 240" role="img" aria-label="Phones ever, and phones opening the app each day"></svg>
+    <div class="legend"><span><i style="background:var(--cta)"></i>Phones ever (running total)</span><span><i style="background:var(--bar);opacity:.35"></i>Phones that opened the app that day</span></div>
+  </div>
+
   <h2>Phones opening the app, last 14 days</h2>
   <table><thead><tr><th>Day</th><th class="n">Phones</th><th class="n">New</th><th class="barcell"></th></tr></thead><tbody id="days"></tbody></table>
 
   <h2>App versions, last 7 days</h2>
   <table><thead><tr><th>Version code</th><th class="n">Phones</th></tr></thead><tbody id="versions"></tbody></table>
 
-  <p class="muted">A phone counts once a day it opens the app, on any network. Installs that were never opened can't be counted. Phones on versions before 0.103 (code 149) only show up if they shared a session. Days are each phone's own date.</p>
+  <p class="muted">A phone counts once a day it opens the app, on any network. Installs that were never opened can't be counted. Phones on versions before 0.103 (code 149) only show up if they shared a session. Days are each phone's own date. Hover or tap a day on the graph for its numbers.</p>
 </div>
 </main>
 
@@ -116,6 +131,40 @@ async function list(prefix) {
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const daysAgo = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return iso(d); };
 
+// Running total of phones (by the day each was first seen) as a line, with each day's phones as bars.
+function drawInstalls(byDay, firstSeen) {
+  const svg = $("installs");
+  const first = [...firstSeen.values()].sort()[0];
+  if (!first) { svg.innerHTML = `<text x="360" y="120" text-anchor="middle">No phones yet</text>`; return; }
+  const days = [];
+  for (let d = new Date(first + "T12:00"), end = daysAgo(0); iso(d) <= end; d.setDate(d.getDate() + 1)) days.push(iso(d));
+  while (days.length < 14) { const d = new Date(days[0] + "T12:00"); d.setDate(d.getDate() - 1); days.unshift(iso(d)); }
+  const newOn = new Map(); for (const d of firstSeen.values()) newOn.set(d, (newOn.get(d) || 0) + 1);
+  let run = 0;
+  const pts = days.map((day) => ({ day, total: (run += newOn.get(day) || 0), daily: byDay.get(day)?.size ?? 0, fresh: newOn.get(day) || 0 }));
+
+  const W = 720, H = 240, L = 34, R = 8, T = 10, B = 24, pw = W - L - R, ph = H - T - B;
+  const top = Math.max(1, run);
+  const step = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000].find((s) => top / s <= 5) || Math.ceil(top / 5);
+  const yMax = Math.ceil(top / step) * step;
+  const slot = pw / pts.length, x = (i) => L + slot * (i + 0.5), y = (v) => T + ph - (ph * v) / yMax;
+  const fmt = (day, opts) => new Date(day + "T12:00").toLocaleDateString(undefined, opts);
+  const out = [];
+  for (let v = 0; v <= yMax; v += step) out.push(`<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`);
+  const bw = Math.max(1, Math.min(18, slot * 0.7));
+  pts.forEach((p, i) => {
+    const tip = `${fmt(p.day, { weekday: "short", day: "numeric", month: "short" })}: ${p.total} ever, ${p.daily} opened the app${p.fresh ? `, ${p.fresh} new` : ""}`;
+    out.push(`<g><title>${tip}</title><rect x="${x(i) - slot / 2}" y="${T}" width="${slot}" height="${ph}" fill="transparent"/>` +
+      (p.daily ? `<rect class="daily" x="${x(i) - bw / 2}" y="${y(p.daily)}" width="${bw}" height="${y(0) - y(p.daily)}" rx="2"/>` : "") + `</g>`);
+  });
+  out.push(`<polyline class="total" points="${pts.map((p, i) => `${x(i)},${y(p.total)}`).join(" ")}" pointer-events="none"/>`);
+  const last = pts.length - 1;
+  out.push(`<circle class="dot" cx="${x(last)}" cy="${y(pts[last].total)}" r="4" pointer-events="none"/>`);
+  const every = Math.max(1, Math.ceil(pts.length / 7));
+  pts.forEach((p, i) => { if ((last - i) % every === 0) out.push(`<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${fmt(p.day, { day: "numeric", month: "short" })}</text>`); });
+  svg.innerHTML = out.join("");
+}
+
 async function load() {
   try {
     const [active, sessions] = await Promise.all([list("active/"), list("sessions/")]);
@@ -153,6 +202,8 @@ async function load() {
       rows.push(`<tr><td>${label}</td><td class="n">${n}</td><td class="n">${fresh || ""}</td><td class="barcell"><div class="bar" style="width:${(100 * n) / max}%"></div></td></tr>`);
     }
     $("days").innerHTML = rows.join("");
+
+    drawInstalls(byDay, firstSeen);
 
     const week = since(7), versions = new Map();
     for (const uid of week) { const c = latest.get(uid).code; versions.set(c, (versions.get(c) || 0) + 1); }
