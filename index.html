@@ -38,6 +38,10 @@
   .brand { display:flex; align-items:center; gap:10px; padding:20px 0 0; position:relative; z-index:1; }
   .brand svg { width:36px; height:36px; }
   .brand span { font-size:22px; }
+  .topnav { margin-left:auto; display:flex; gap:6px 22px; flex-wrap:wrap; justify-content:flex-end; }
+  .topnav a { color:#F3F7FA; font-weight:700; font-size:15px; text-decoration:none; padding:6px 0; border-bottom:2px solid transparent; }
+  .topnav a:hover { border-bottom-color:var(--teal-bright); }
+  @media (max-width: 560px) { .brand { flex-wrap:wrap; } .topnav { margin-left:0; width:100%; justify-content:flex-start; gap:4px 18px; } .topnav a { font-size:14px; } }
   .hero-grid { display:grid; grid-template-columns:1.15fr .85fr; gap:32px; align-items:center; padding:40px 0 56px; position:relative; z-index:1; }
   .hero h1 { font-size:clamp(46px, 8vw, 84px); margin:0 0 18px; }
   .hero h1 em { color:var(--teal-bright); font-style:inherit; }
@@ -142,6 +146,11 @@
         <circle cx="103" cy="57" r="10" fill="#FF6A13"/>
       </svg>
       <span class="display">Strokeworks</span>
+      <nav class="topnav" aria-label="Guides and help">
+        <a href="quick-guide.html">Quick guide</a>
+        <a href="user-manual.html">User manual</a>
+        <a href="help.html">Help</a>
+      </nav>
     </div>
     <div class="hero-grid">
       <div>
