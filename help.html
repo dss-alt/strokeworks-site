@@ -16,12 +16,22 @@
   p, li { color:var(--ink); } .muted { color:var(--muted); }
   h3 { font-size:1.05rem; margin:20px 0 4px; }
   a { color:var(--accent); }
+  .guides { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:24px 0 8px; }
+  .guides a { display:block; padding:16px 18px; border:1px solid color-mix(in srgb, var(--muted) 35%, transparent); border-radius:12px; text-decoration:none; color:var(--ink); }
+  .guides a:hover { border-color:var(--accent); }
+  .guides strong { display:block; color:var(--accent); font-size:1.1rem; }
+  .guides span { color:var(--muted); font-size:.95rem; }
 </style>
 </head>
 <body>
 <main>
 <h1>Strokeworks help</h1>
 <p class="muted">Answers to what paddlers ask most. Still stuck? Email <a href="mailto:hello@strokeworks.app">hello@strokeworks.app</a>, or in the app go to Settings › App › Send feedback.</p>
+
+<div class="guides">
+  <a href="quick-guide.html"><strong>Quick guide</strong><span>Your first paddle, in five minutes.</span></a>
+  <a href="user-manual.html"><strong>User manual</strong><span>Every screen, control and setting, and how each number is measured.</span></a>
+</div>
 
 <h2>Getting started</h2>
 <p>Open the app, pick your boat and a screen, and tap Start. Your boat, screen and plan are remembered, so next time it's just Start. With <strong>Start when I paddle</strong> on (Settings › On the water), the clock waits until you're paddling steadily; tap the phone twice with the paddle, or double-press volume down, to start sooner.</p>
