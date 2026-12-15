@@ -74,6 +74,7 @@
   <h2>App versions, last 7 days</h2>
   <table><thead><tr><th>Version code</th><th class="n">Phones</th></tr></thead><tbody id="versions"></tbody></table>
 
+  <p class="muted" id="testNote" hidden></p>
   <p class="muted">A phone counts once a day it opens the app, on any network. Installs that were never opened can't be counted. Phones on versions before 0.103 (code 149) only show up if they shared a session. Days are each phone's own date. Hover or tap a day on the graph for its numbers.</p>
 </div>
 </main>
@@ -128,6 +129,42 @@ async function list(prefix) {
   return names;
 }
 
+// Google Play's pre-launch report installs every new upload on a few Google test devices, each a
+// fresh install with a new ID. From code 160 the app sends nothing from them; before that they left
+// one marker each, minutes after an upload. A phone with a single marker, made within an hour of its
+// version finishing its upload to Play, is one of those and is left out. Upload times (UTC) are from
+// the "Play release" GitHub Actions runs. (Code 149 went up before the rules allowed markers.)
+const UPLOADED = {
+  150: "2026-12-11T02:52:20Z", 151: "2026-12-12T21:54:11Z", 155: "2026-12-13T19:39:27Z",
+  157: "2026-12-13T23:47:54Z", 158: "2026-12-14T04:40:32Z", 159: "2026-12-14T22:59:01Z",
+};
+const TEST_WINDOW_MS = 60 * 60 * 1000;
+const createdAt = new Map(); // marker name -> time the marker was written (ms), fetched once
+
+async function markerTime(name) {
+  if (!createdAt.has(name)) {
+    const token = await auth.currentUser.getIdToken();
+    const r = await fetch(`https://firebasestorage.googleapis.com/v0/b/${BUCKET}/o/${encodeURIComponent(name)}`, { headers: { Authorization: `Firebase ${token}` } });
+    if (!r.ok) return null;
+    createdAt.set(name, Date.parse((await r.json()).timeCreated));
+  }
+  return createdAt.get(name);
+}
+
+// IDs of Google's test devices among the markers.
+async function testDevices(markers) {
+  const byUid = new Map();
+  for (const m of markers) { if (!byUid.has(m.uid)) byUid.set(m.uid, []); byUid.get(m.uid).push(m); }
+  const out = new Set();
+  await Promise.all([...byUid].map(async ([uid, ms]) => {
+    if (ms.length !== 1 || !UPLOADED[ms[0].code]) return;
+    const t = await markerTime(ms[0].name);
+    const up = Date.parse(UPLOADED[ms[0].code]);
+    if (t != null && t >= up && t - up <= TEST_WINDOW_MS) out.add(uid);
+  }));
+  return out;
+}
+
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const daysAgo = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return iso(d); };
 
@@ -169,13 +206,19 @@ async function load() {
   try {
     const [active, sessions] = await Promise.all([list("active/"), list("sessions/")]);
     // active/<day>/<uid>_<code>.json
+    const markers = [];
+    for (const name of active) {
+      const m = name.match(/^active\/(\d{4}-\d{2}-\d{2})\/(.+)_(\d+)\.json$/);
+      if (m) markers.push({ name, day: m[1], uid: m[2], code: m[3] });
+    }
+    const tests = await testDevices(markers);
+    $("testNote").hidden = !tests.size;
+    $("testNote").textContent = `Left out: ${tests.size} Google test device${tests.size === 1 ? "" : "s"} (Play's pre-launch report opens each new upload on a fresh install; they're not paddlers' phones).`;
     const byDay = new Map();      // day -> Set(uid)
     const firstSeen = new Map();  // uid -> earliest day
     const latest = new Map();     // uid -> { day, code }
-    for (const name of active) {
-      const m = name.match(/^active\/(\d{4}-\d{2}-\d{2})\/(.+)_(\d+)\.json$/);
-      if (!m) continue;
-      const [, day, uid, code] = m;
+    for (const { day, uid, code } of markers) {
+      if (tests.has(uid)) continue;
       if (!byDay.has(day)) byDay.set(day, new Set());
       byDay.get(day).add(uid);
       if (!firstSeen.has(uid) || day < firstSeen.get(uid)) firstSeen.set(uid, day);
