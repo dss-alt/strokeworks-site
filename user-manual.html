@@ -152,7 +152,8 @@ footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:v
   <li><a href="#pausing" id="toc-pausing"><span class="toc-section-number">3.8</span> Pausing</a></li>
   <li><a href="#voice-cues" id="toc-voice-cues"><span class="toc-section-number">3.9</span> Voice cues</a></li>
   <li><a href="#safety" id="toc-safety"><span class="toc-section-number">3.10</span> Session safety</a></li>
-  <li><a href="#ending" id="toc-ending"><span class="toc-section-number">3.11</span> Ending</a></li>
+  <li><a href="#erg" id="toc-erg"><span class="toc-section-number">3.11</span> Erg mode</a></li>
+  <li><a href="#ending" id="toc-ending"><span class="toc-section-number">3.12</span> Ending</a></li>
   </ul></li>
   <li><a href="#results" id="toc-results"><span class="toc-section-number">4</span> Results</a>
   <ul>
@@ -203,14 +204,14 @@ footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:v
 </nav>
 <main id="top">
 <header class="cover">
-  <div class="kicker">Strokeworks for Android · 0.110.0</div>
+  <div class="kicker">Strokeworks for Android · 0.115.0</div>
   <h1 class="title">User manual</h1>
   <p class="lede">Every screen, control and setting, and how each number is measured.</p>
-  <dl class="facts"><div><dt>12</dt><dd>chapters</dd></div><div><dt>22</dt><dd>pictures</dd></div><div><dt>26 min</dt><dd>to read</dd></div></dl>
+  <dl class="facts"><div><dt>12</dt><dd>chapters</dd></div><div><dt>22</dt><dd>pictures</dd></div><div><dt>28 min</dt><dd>to read</dd></div></dl>
 </header>
 <section id="overview" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Overview</h1>
-<p>Strokeworks is a training app for outrigger canoes (waka ama), dragon boats, sprint canoes, kayaks and surfskis. The phone, mounted in the boat, samples its motion sensors at 100 Hz and GPS at 1 Hz. From these it derives speed, distance, stroke rate, distance per stroke, stroke force (push), water flow and work pieces, live and in more detail after the session. All processing runs on the phone.</p>
+<p>Strokeworks is a training app for outrigger canoes (waka ama), dragon boats, sprint canoes, kayaks and surfskis, with an indoor mode for rowing and paddle ergs. The phone, mounted in the boat, samples its motion sensors at 100 Hz and GPS at 1 Hz. From these it derives speed, distance, stroke rate, distance per stroke, stroke force (push), water flow and work pieces, live and in more detail after the session. All processing runs on the phone.</p>
 <section id="requirements" class="level2" data-number="1.1">
 <h2 data-number="1.1"><span class="header-section-number">1.1</span> Requirements</h2>
 <div class="table-wrap"><table>
@@ -362,6 +363,10 @@ footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:v
 <td>Surfski, Kayak</td>
 </tr>
 <tr class="odd">
+<td>Erg (indoors)</td>
+<td>Rowing erg, Paddle erg; see <a href="#erg">Erg mode</a></td>
+</tr>
+<tr class="even">
 <td>Other</td>
 <td>Other</td>
 </tr>
@@ -381,7 +386,7 @@ footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:v
 </section>
 <section id="about-you" class="level2" data-number="2.4">
 <h2 data-number="2.4"><span class="header-section-number">2.4</span> About you</h2>
-<p><strong>Settings → You → About you</strong>: age, weight and gender (Female, Male, Other). All optional; used only for the calorie estimate.</p>
+<p><strong>Settings → You → About you</strong>: age, weight, maximum heart rate (120–230 bpm) and gender (Female, Male, Other). All optional; used only for the calorie estimate and heart rate zones. Without a maximum, zones use <span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">208</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.7</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">age</span></span></span></span></span></span>.</p>
 </section>
 <section id="backup" class="level2" data-number="2.5">
 <h2 data-number="2.5"><span class="header-section-number">2.5</span> Account and backup</h2>
@@ -577,7 +582,7 @@ footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:v
 </tr>
 <tr class="odd">
 <td><strong>Stroke rate</strong></td>
-<td>Strokes per minute from the last two stroke intervals, updated each stroke. Blank when paddling stops, and while GPS shows the boat stationary.</td>
+<td>Strokes per minute from the last two stroke intervals (four in rough water), updated each stroke. Blank when paddling stops, and while GPS shows the boat stationary.</td>
 </tr>
 <tr class="even">
 <td><strong>Distance</strong></td>
@@ -760,8 +765,51 @@ footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:v
 </tbody>
 </table></div>
 </section>
-<section id="ending" class="level2" data-number="3.11">
-<h2 data-number="3.11"><span class="header-section-number">3.11</span> Ending</h2>
+<section id="erg" class="level2" data-number="3.11">
+<h2 data-number="3.11"><span class="header-section-number">3.11</span> Erg mode</h2>
+<p>Picking <strong>Rowing erg</strong> or <strong>Paddle erg</strong> as the boat makes the session indoor: no GPS, so no speed, distance or map.</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Aspect</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Start</td>
+<td>Starts the clock immediately; no armed start.</td>
+</tr>
+<tr class="even">
+<td>Layouts</td>
+<td><strong>Heart rate</strong> (10-minute graph with the target band shaded), <strong>Stroke rate</strong>, <strong>Lap</strong> (time in the current lap). Remembered separately from the water layout.</td>
+</tr>
+<tr class="odd">
+<td>Heart rate band</td>
+<td>Chosen on the Ready screen: off, zone 1–5, or a bpm range. A voice call sounds when heart rate leaves the band. Plan steps with their own band override it.</td>
+</tr>
+<tr class="even">
+<td>Zones</td>
+<td>Lower edges at 50, 60, 70, 80 and 90% of maximum heart rate (Easy, Endurance, Tempo, Threshold, Max).</td>
+</tr>
+<tr class="odd">
+<td>Cues and plans</td>
+<td>Voice cues by time only. Plans without distance steps run; plan layouts show heart rate in place of speed.</td>
+</tr>
+<tr class="even">
+<td>Stroke rate</td>
+<td>14–50 spm on a rowing erg, 25–130 on a paddle erg.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The summary shows time, heart rate, rate, strokes, calories, time in each zone, charts and laps.</p>
+</section>
+<section id="ending" class="level2" data-number="3.12">
+<h2 data-number="3.12"><span class="header-section-number">3.12</span> Ending</h2>
 <p>Hold Stop, tap <strong>End session</strong>. The summary opens immediately; distance, times and splits appear at once, stroke analysis and flow a few seconds later.</p>
 </section>
 </section>
@@ -1101,9 +1149,14 @@ footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:v
 <td>General</td>
 <td>Route, stroke rate, heart rate; no laps</td>
 </tr>
+<tr class="even">
+<td><strong>CSV</strong></td>
+<td>Spreadsheets</td>
+<td>Zip of tables: summary, track (about one row per second), strokes, splits, laps, pieces or plan results. Push, power, pieces and speed through the water need Pro.</td>
+</tr>
 </tbody>
 </table></div>
-<p>Totals match the summary. Kayaks and surfskis are written as kayaking, other boats as paddling.</p>
+<p>Totals match the summary. Kayaks and surfskis are written as kayaking, a rowing erg as indoor rowing, other boats as paddling.</p>
 </section>
 <section id="raw-data-and-team" class="level2" data-number="5.4">
 <h2 data-number="5.4"><span class="header-section-number">5.4</span> Raw data and team</h2>
@@ -1123,7 +1176,7 @@ footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:v
 <ul>
 <li>a <strong>kind</strong>: Warm-up (WU), Work (W), Rest (R), Cool-down (CD);</li>
 <li>an <strong>end</strong>: distance (<code>1km</code>, <code>500m</code>), time (<code>5:00</code>, <code>90s</code>, <code>5min</code>) or <code>tap</code> (ended by the lap input);</li>
-<li>optionally an <strong>effort</strong> (% of maximum) and a <strong>target rate</strong> (spm).</li>
+<li>optionally an <strong>effort</strong> (% of maximum), a <strong>target rate</strong> (spm) and a <strong>heart rate band</strong> (<code>z2</code>, or <code>140-155bpm</code>).</li>
 </ul>
 <p>Steps can be repeated, <code>8x(W 1km 85%; R 1:00)</code>, or form a <strong>ladder</strong>: work pieces stepping up or down in time or distance at one effort, with rests that are fixed, equal to the piece, or half of it. A full plan in text form:</p>
 <pre class="text"><code>WU 3km 60%; R 2:00; 8x(W 1km 85% 62spm; R 1:00); CD 1km 40%</code></pre>
@@ -1201,6 +1254,16 @@ footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:v
 <td>Technique 4 x 5</td>
 <td>4 × (5:00 at 60%, 1:00 rest)</td>
 <td>Technique</td>
+</tr>
+<tr class="odd">
+<td>Zone 2 steady 30 min</td>
+<td>30:00 in zone 2</td>
+<td>Aerobic base by heart rate</td>
+</tr>
+<tr class="even">
+<td>4 x 4 min zone 4</td>
+<td>4 × (4:00 in zone 4, 3:00 rest)</td>
+<td>Threshold by heart rate</td>
 </tr>
 </tbody>
 </table></div>
@@ -1342,7 +1405,7 @@ footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:v
 </section>
 <section id="you" class="level2" data-number="8.4">
 <h2 data-number="8.4"><span class="header-section-number">8.4</span> You</h2>
-<p>Account and backup (<a href="#backup">Setup</a>), About you, and the share privacy zone (<a href="#sharing">Sharing</a>).</p>
+<p>Account and backup (<a href="#backup">Setup</a>), About you (age, weight, maximum heart rate, gender), and the share privacy zone (<a href="#sharing">Sharing</a>).</p>
 </section>
 <section id="app" class="level2" data-number="8.5">
 <h2 data-number="8.5"><span class="header-section-number">8.5</span> App</h2>
@@ -1429,7 +1492,7 @@ footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:v
 <tbody>
 <tr class="odd">
 <td>Recording</td>
-<td>All controls, armed start, pauses, laps, voice cues, heart rate, session safety</td>
+<td>All controls, armed start, pauses, laps, voice cues, heart rate, session safety, erg mode</td>
 <td>—</td>
 </tr>
 <tr class="even">
@@ -1459,7 +1522,7 @@ footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:v
 </tr>
 <tr class="odd">
 <td>Sharing</td>
-<td>Overview and Results pictures and PDF, top-down video, FIT/TCX/GPX, raw data</td>
+<td>Overview and Results pictures and PDF, top-down video, FIT/TCX/GPX/CSV, raw data</td>
 <td>Full report, pieces and plan results on pictures, chase-camera and over-water videos</td>
 </tr>
 </tbody>
@@ -1482,7 +1545,7 @@ footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:v
 </section>
 <section id="stroke-rate" class="level2" data-number="10.2">
 <h2 data-number="10.2"><span class="header-section-number">10.2</span> Stroke rate</h2>
-<p>Each stroke is timed at the peak of its drive in the boat’s forward acceleration, guided by the rhythm of the last ten seconds. The displayed rate uses the last two stroke intervals and follows a change of pace within two strokes. Against a watch counting strokes, rate stayed within 0.5 spm minute by minute and the stroke count within 1%.</p>
+<p>Each stroke is timed at the peak of its drive in the boat’s forward acceleration, guided by the rhythm of the last ten seconds. The displayed rate uses the last two stroke intervals and follows a change of pace within two strokes. In rough water, when waves rock the boat harder than it surges, the gyroscope’s roll axis is used to find forward, and the rate averages four intervals so a wave that cuts one short moves it less. Against a watch counting strokes, rate stayed within 0.5 spm minute by minute and the stroke count within 1%.</p>
 </section>
 <section id="push" class="level2" data-number="10.3">
 <h2 data-number="10.3"><span class="header-section-number">10.3</span> Push</h2>
@@ -1638,7 +1701,7 @@ footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:v
 </table></div>
 <p>Report problems from <strong>Settings → App → Send feedback</strong>, or attach the session with <strong>Share → Send to the Strokeworks team</strong>.</p>
 </section>
-<footer><p>Strokeworks · User manual · app version 0.110.0 · hello@strokeworks.app</p></footer>
+<footer><p>Strokeworks · User manual · app version 0.115.0 · hello@strokeworks.app</p></footer>
 </main>
 <script>
 (function(){
