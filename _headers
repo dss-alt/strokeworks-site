@@ -1,0 +1,20 @@
+# Cloudflare Pages response headers. https://developers.cloudflare.com/pages/configuration/headers/
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Admin-only pages stay out of search engines.
+/admin*
+  X-Robots-Tag: noindex, nofollow
+/manual*
+  X-Robots-Tag: noindex, nofollow
+/internal/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: private, no-store
+
+# Pictures and video change rarely.
+/img/*
+  Cache-Control: public, max-age=86400
+/press/*
+  Cache-Control: public, max-age=86400
