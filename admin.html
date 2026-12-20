@@ -129,15 +129,14 @@ async function list(prefix) {
   return names;
 }
 
-// Google Play's pre-launch report installs every new upload on a few Google test devices, each a
-// fresh install with a new ID. From code 160 the app sends nothing from them; before that they left
-// one marker each, minutes after an upload. A phone with a single marker, made within an hour of its
-// version finishing its upload to Play, is one of those and is left out. Upload times (UTC) are from
-// the "Play release" GitHub Actions runs. (Code 149 went up before the rules allowed markers.)
-const UPLOADED = {
-  150: "2026-12-11T02:52:20Z", 151: "2026-12-12T21:54:11Z", 155: "2026-12-13T19:39:27Z",
-  157: "2026-12-13T23:47:54Z", 158: "2026-12-14T04:40:32Z", 159: "2026-12-14T22:59:01Z",
-};
+// Google's test devices open each new upload on a fresh install with a new ID, so each leaves a
+// single marker. The app is meant to stay quiet on them, but they still get through, and now and
+// then Google also runs a batch of them on an older version. A paddler gets the app from Play,
+// which only hands out the newest version, and leaves a marker on every day they open it. So a
+// phone with a single marker is left out when that marker was made within an hour of its version
+// first showing up, after a newer version had already shown up, or on a phone whose clock is set
+// to a time zone outside New Zealand, where the test runs. A version "shows up" with its
+// earliest marker, so there's no list of uploads to keep up to date.
 const TEST_WINDOW_MS = 60 * 60 * 1000;
 const createdAt = new Map(); // marker name -> time the marker was written (ms), fetched once
 
@@ -153,14 +152,32 @@ async function markerTime(name) {
 
 // IDs of Google's test devices among the markers.
 async function testDevices(markers) {
-  const byUid = new Map();
-  for (const m of markers) { if (!byUid.has(m.uid)) byUid.set(m.uid, []); byUid.get(m.uid).push(m); }
+  const byUid = new Map(), firstDay = new Map();
+  for (const m of markers) {
+    if (!byUid.has(m.uid)) byUid.set(m.uid, []);
+    byUid.get(m.uid).push(m);
+    if (!firstDay.has(m.code) || m.day < firstDay.get(m.code)) firstDay.set(m.code, m.day);
+  }
+  // When each version first showed up: its earliest marker. A marker's day is its phone's date, so
+  // a phone on a clock behind New Zealand's can name the day before: look at the next day's too.
+  const dayAfter = (day) => { const d = new Date(day + "T12:00Z"); d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10); };
+  const shown = new Map();
+  await Promise.all(markers.filter((m) => m.day <= dayAfter(firstDay.get(m.code))).map(async (m) => {
+    const t = await markerTime(m.name);
+    if (t != null && (!shown.has(m.code) || t < shown.get(m.code))) shown.set(m.code, t);
+  }));
+  const codes = [...shown.keys()].sort((a, b) => a - b);
+  const replaced = (code) => { const next = codes.find((c) => c > code); return next == null ? Infinity : shown.get(next); };
   const out = new Set();
   await Promise.all([...byUid].map(async ([uid, ms]) => {
-    if (ms.length !== 1 || !UPLOADED[ms[0].code]) return;
+    if (ms.length !== 1 || !shown.has(+ms[0].code)) return;
     const t = await markerTime(ms[0].name);
-    const up = Date.parse(UPLOADED[ms[0].code]);
-    if (t != null && t >= up && t - up <= TEST_WINDOW_MS) out.add(uid);
+    if (t == null) return;
+    const code = +ms[0].code;
+    // The test is only open in New Zealand, a day ahead of UTC or on the same date. A phone whose
+    // date was behind UTC's when it wrote its marker is on a clock in the Americas.
+    const behindUtc = ms[0].day < new Date(t).toISOString().slice(0, 10);
+    if (t - shown.get(code) <= TEST_WINDOW_MS || t >= replaced(code) || behindUtc) out.add(uid);
   }));
   return out;
 }
@@ -209,11 +226,11 @@ async function load() {
     const markers = [];
     for (const name of active) {
       const m = name.match(/^active\/(\d{4}-\d{2}-\d{2})\/(.+)_(\d+)\.json$/);
-      if (m) markers.push({ name, day: m[1], uid: m[2], code: m[3] });
+      if (m) markers.push({ name, day: m[1], uid: m[2], code: +m[3] });
     }
     const tests = await testDevices(markers);
     $("testNote").hidden = !tests.size;
-    $("testNote").textContent = `Left out: ${tests.size} Google test device${tests.size === 1 ? "" : "s"} (Play's pre-launch report opens each new upload on a fresh install; they're not paddlers' phones).`;
+    $("testNote").textContent = `Left out: ${tests.size} Google test device${tests.size === 1 ? "" : "s"} (phones that opened the app only once, just after a new version came out, on a version Play no longer hands out, or on a clock outside New Zealand; they're not paddlers' phones).`;
     const byDay = new Map();      // day -> Set(uid)
     const firstSeen = new Map();  // uid -> earliest day
     const latest = new Map();     // uid -> { day, code }
