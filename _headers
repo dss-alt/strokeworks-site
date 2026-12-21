@@ -18,3 +18,8 @@
   Cache-Control: public, max-age=86400
 /press/*
   Cache-Control: public, max-age=86400
+
+# Keep the preview address (strokeworks-site.pages.dev) out of search results,
+# so Google only lists strokeworks.app.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
