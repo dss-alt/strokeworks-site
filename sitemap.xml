@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://strokeworks.app/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://strokeworks.app/quick-guide.html</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://strokeworks.app/user-manual.html</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://strokeworks.app/help.html</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://strokeworks.app/privacy.html</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://strokeworks.app/terms.html</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://strokeworks.app/delete-account.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://strokeworks.app/waka-ama</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://strokeworks.app/guides/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://strokeworks.app/guides/stroke-rate</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://strokeworks.app/guides/waka-ama-500m-sprint</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://strokeworks.app/quick-guide</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://strokeworks.app/user-manual</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://strokeworks.app/help</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://strokeworks.app/privacy</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://strokeworks.app/terms</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://strokeworks.app/delete-account</loc><lastmod>2026-12-10</lastmod></url>
 </urlset>
