@@ -1,0 +1,40 @@
+/* Shared look for the boat pages and paddling guides. */
+:root { --ink:#0B1F33; --muted:#5B6B7B; --bg:#F4F7F9; --card:#FFFFFF; --accent:#0E7C6B; --cta:#FF6A13; --line:#D5DEE5; }
+@media (prefers-color-scheme: dark) { :root { --ink:#E8EEF3; --muted:#9AA9B7; --bg:#07131F; --card:#0F2133; --accent:#2EE6C8; --line:#22384D; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.top { max-width:760px; margin:0 auto; padding:16px 16px 0; display:flex; align-items:center; gap:16px; flex-wrap:wrap; font-size:.95rem; }
+.top .home { font-weight:700; color:var(--ink); text-decoration:none; margin-right:auto; }
+.top a { color:var(--muted); text-decoration:none; }
+.top a:hover { color:var(--accent); }
+main { max-width:760px; margin:0 auto; padding:24px 16px 64px; }
+.crumb { font-size:.9rem; color:var(--muted); margin:0 0 8px; }
+.crumb a { color:var(--muted); }
+h1 { font-size:2.1rem; line-height:1.15; margin:0 0 12px; letter-spacing:-.01em; }
+.lede { font-size:1.15rem; color:var(--muted); margin:0 0 24px; }
+h2 { font-size:1.35rem; line-height:1.25; margin:40px 0 10px; }
+h3 { font-size:1.08rem; margin:24px 0 6px; }
+a { color:var(--accent); }
+.muted { color:var(--muted); }
+table { width:100%; border-collapse:collapse; margin:16px 0 8px; font-size:.97rem; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { font-weight:600; }
+.table-wrap { overflow-x:auto; }
+.note { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:10px; padding:14px 18px; margin:20px 0; }
+.note p { margin:.3em 0; }
+.shots { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin:20px 0; }
+.shots figure { margin:0; }
+.shots img { width:100%; height:auto; border-radius:14px; border:1px solid var(--line); display:block; }
+.shots figcaption { font-size:.88rem; color:var(--muted); margin-top:6px; }
+.cta { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px 24px; margin:40px 0 0; }
+.cta h2 { margin-top:0; }
+.btn { display:inline-block; background:var(--cta); color:#fff; font-weight:700; padding:12px 22px; border-radius:999px; text-decoration:none; margin-top:6px; }
+.btn:hover { filter:brightness(1.08); }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:20px 0; }
+.cards a { display:block; padding:16px 18px; background:var(--card); border:1px solid var(--line); border-radius:12px; text-decoration:none; color:var(--ink); }
+.cards a:hover { border-color:var(--accent); }
+.cards strong { display:block; color:var(--accent); font-size:1.08rem; margin-bottom:2px; }
+.cards span { color:var(--muted); font-size:.95rem; }
+.sources { font-size:.9rem; color:var(--muted); }
+footer { max-width:760px; margin:0 auto; padding:0 16px 48px; font-size:.92rem; color:var(--muted); }
+footer a { color:var(--muted); }
