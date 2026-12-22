@@ -27,7 +27,7 @@
 <body>
 <main>
 <h1>Strokeworks privacy policy</h1>
-<p class="muted">Effective 21 December 2026</p>
+<p class="muted">Effective 22 December 2026</p>
 
 <p>Strokeworks is an app for paddlers (outrigger, dragon boat, canoe and kayak) that measures speed, distance and stroke rate from your phone. This policy explains what the app collects, where it goes, and the choices you have.</p>
 <p>In short: <strong>the app asks whether you'd like to share your sessions with us.</strong> If you say yes, each session you record is uploaded after you finish, with its location removed, and we use them to understand paddling better and to build features that help you paddle better. You can change your answer at any time in Settings, and ask us to delete what you've shared. You don't need an account. If you choose to sign in with Google, your sessions and settings are backed up to your own private cloud backup so you can get them back on a new phone. The app also tells us, once a day you open it, that a phone with a random ID opened it, so we know how many people use it. There are no ads and no advertising tracking, and we never sell your data.</p>
@@ -60,7 +60,7 @@
   <li>your phone model, Android version, app version and the names of its sensors;</li>
   <li>a random sharing ID that the app creates (see below).</li>
 </ul>
-<p>Your name, email address, contacts, photos, profile details (age, weight and gender) and your exact location are <strong>not</strong> uploaded.</p>
+<p>Your name, email address, contacts, photos, profile details (age, weight and gender), the names and notes you give your sessions, boats and plans, and your exact location are <strong>not</strong> uploaded.</p>
 
 <h3 id="your-sharing-id">Your sharing ID</h3>
 <p>Sharing doesn't need you to sign in. Instead, the app creates a random ID the first time it sends anything (including the daily usage count), so the sessions from one phone can be grouped together. The ID isn't linked to your name, email or phone number, and it is shown in Settings so you can quote it if you ask us to delete your sessions. Deleting the app or clearing its data gives you a new ID next time. If you sign in with Google (see below), the same ID becomes your account's ID.</p>
@@ -102,7 +102,7 @@
 
 <h3>Deleting your account</h3>
 <ul>
-  <li>In the app: <strong>Settings → You → Account and backup → Delete account</strong>. This immediately deletes your backup, the sessions you shared with us, and your account. Sessions on your phone stay.</li>
+  <li>In the app: <strong>Settings → You → Account and backup → Delete account</strong>. This immediately deletes your backup, the sessions you shared with us, and your account. If you shared sessions from an earlier phone before signing in, email us that phone's sharing ID, or the dates you paddled, and we'll find and delete those too. Sessions on your phone stay.</li>
   <li>Without the app: see <a href="delete-account">strokeworks.app/delete-account</a>, or email <a href="mailto:hello@strokeworks.app">hello@strokeworks.app</a> from the Google account you signed in with. We'll delete everything within 30 days and tell you when it's done.</li>
 </ul>
 
@@ -110,7 +110,7 @@
 <p>Only when you choose to send it:</p>
 <ul>
   <li><strong>Sharing or exporting</strong> a session (a GPX, FIT or TCX file, a raw data file, a PDF report, or pictures or a video of the session) through your phone's share menu, or saving a picture to your photos. It goes wherever you send it, under that service's own privacy policy.</li>
-  <li><strong>Sending a session to the Strokeworks team</strong> or <strong>sending feedback or a crash report</strong> opens your email app with the file attached, addressed to feedback@strokeworks.app. A session sent to the team holds the motion sensor readings, speed, stroke rate and heart rate, any rating or note you add, and your phone model and app version. Its route is moved so the start sits at 0,0 and altitude is removed, so it keeps the route's shape and distance but not where you paddled. Boat names are left out too. Because it goes by email, we also see your email address. We use what you send only to fix problems and improve the app, as described under session sharing, and we don't sell it or pass it to anyone else. Ask us at any time and we'll delete it.</li>
+  <li><strong>Sending a session to the Strokeworks team</strong> or <strong>sending feedback or a crash report</strong> opens your email app with the file attached, addressed to hello@strokeworks.app. A session sent to the team holds the motion sensor readings, speed, stroke rate and heart rate, any rating or note you add, and your phone model and app version. Its route is moved so the start sits at 0,0 and altitude is removed, so it keeps the route's shape and distance but not where you paddled. Boat names are left out too. Because it goes by email, we also see your email address. We use what you send only to fix problems and improve the app, as described under session sharing, and we don't sell it or pass it to anyone else. Ask us at any time and we'll delete it.</li>
   <li><strong>Phone backup.</strong> If you use Android's backup, your settings and sessions are included in your Google account's backup so they come back on a new phone. Google stores that backup encrypted; we have no access to it. You can turn backup off in your phone's settings.</li>
 </ul>
 
@@ -123,7 +123,14 @@
 <h2>Services the app relies on</h2>
 <ul>
   <li><strong>Google Firebase</strong> stores shared sessions, cloud backups and the daily usage count, and signs you in if you choose to sign in with Google, as described above (<a href="https://firebase.google.com/support/privacy">Firebase privacy and security</a>).</li>
-  <li><strong>Maps.</strong> Map images are downloaded from OpenFreeMap (map data © OpenStreetMap contributors). Like any website, the map server sees your phone's internet address and which map area is being shown, which can indicate roughly where you are. Your recorded route is not sent to it.</li>
+  <li><strong>Maps.</strong> The app downloads map pictures as you look at them or make a picture or video of your route:
+    <ul>
+      <li>street and water maps from OpenFreeMap (map data © OpenStreetMap contributors);</li>
+      <li>aerial photos from Toitū Te Whenua Land Information New Zealand (LINZ) in New Zealand;</li>
+      <li>aerial photos from Esri elsewhere, and over open sea (<a href="https://www.esri.com/en-us/privacy/overview">Esri privacy</a>);</li>
+      <li>the height of the land, for the chase video, from the Mapzen terrain tiles hosted by Amazon Web Services.</li>
+    </ul>
+    Like any website, each of these sees your phone's internet address and which map area is being shown, which can indicate roughly where you are or where you paddled. Your recorded route is not sent to them.</li>
   <li><strong>Google Play.</strong> Google Play may collect crash and performance statistics (Android vitals) if you have allowed that on your phone, under Google's privacy policy.</li>
 </ul>
 
