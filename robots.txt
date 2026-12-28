@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+# Cloudflare's own helper paths (for example the email-protection link it puts
+# in place of mailto: addresses) are not pages.
+Disallow: /cdn-cgi/
 
 Sitemap: https://strokeworks.app/sitemap.xml
