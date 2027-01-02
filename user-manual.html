@@ -212,14 +212,14 @@ footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:v
 </nav>
 <main id="top">
 <header class="cover">
-  <div class="kicker">Strokeworks for Android · 0.116.0</div>
+  <div class="kicker">Strokeworks for Android · 0.118.0</div>
   <h1 class="title">User manual</h1>
   <p class="lede">Every screen, control and setting, and how each number is measured.</p>
   <dl class="facts"><div><dt>12</dt><dd>chapters</dd></div><div><dt>22</dt><dd>pictures</dd></div><div><dt>28 min</dt><dd>to read</dd></div></dl>
 </header>
 <section id="overview" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Overview</h1>
-<p>Strokeworks is a training app for outrigger canoes (waka ama), dragon boats, sprint canoes, kayaks and surfskis, with an indoor mode for rowing and paddle ergs. The phone, mounted in the boat, samples its motion sensors at 100 Hz and GPS at 1 Hz. From these it derives speed, distance, stroke rate, distance per stroke, stroke force (push), water flow and work pieces, live and in more detail after the session. All processing runs on the phone.</p>
+<p>Strokeworks is a training app for outrigger canoes (waka ama), dragon boats, sprint canoes, kayaks and surfskis, with an indoor mode for rowing and paddle ergs. The phone, mounted in the boat, samples its motion sensors at 100 Hz and GPS at 1 Hz. From these it derives speed, distance, stroke rate, distance per stroke, the drive in each stroke (push), water flow and work pieces, live and in more detail after the session. All processing runs on the phone.</p>
 <section id="requirements" class="level2" data-number="1.1">
 <h2 data-number="1.1"><span class="header-section-number">1.1</span> Requirements</h2>
 <div class="table-wrap"><table>
@@ -508,7 +508,7 @@ footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:v
 <h2 data-number="3.3"><span class="header-section-number">3.3</span> Live layouts</h2>
 <p>All layouts share a top line (mode, elapsed time, total distance, and lap distance during a lap), Pause and Stop in fixed positions, and a layout button. When a heart rate strap is connected, heart rate shows on every layout. Layouts fit any screen without scrolling; numbers step down a size when space is short.</p>
 <figure class="phone2">
-<img src="img/manual/37060cf52dc4d18f.jpg" width="1100" height="1105" alt="Speed + rate, light and dark." loading="lazy" decoding="async">
+<img src="img/manual/2996b040f4874157.jpg" width="1100" height="1105" alt="Speed + rate, light and dark." loading="lazy" decoding="async">
 <figcaption aria-hidden="true">Speed + rate, light and dark.</figcaption>
 </figure>
 <div class="table-wrap"><table>
@@ -562,7 +562,7 @@ footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:v
 </tbody>
 </table></div>
 <figure class="wide">
-<img src="img/manual/688e5fe4dd379cf0.jpg" width="1800" height="1790" alt="Speed + stroke, Big stroke, Power, Map, Heart rate and Lap in portrait, dark mode." loading="lazy" decoding="async">
+<img src="img/manual/c3361e9559d003f7.jpg" width="1800" height="1790" alt="Speed + stroke, Big stroke, Power, Map, Heart rate and Lap in portrait, dark mode." loading="lazy" decoding="async">
 <figcaption aria-hidden="true">Speed + stroke, Big stroke, Power, Map, Heart rate and Lap in portrait, dark mode.</figcaption>
 </figure>
 </section>
@@ -598,11 +598,11 @@ footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:v
 </tr>
 <tr class="odd">
 <td><strong>Push</strong></td>
-<td>Stroke force per kg of boat and crew, × 100. See <a href="#push">Measurements</a>.</td>
+<td>How much the last stroke drove the boat, per kg of boat and crew, × 100. Does not include rate. See <a href="#push">Measurements</a>.</td>
 </tr>
 <tr class="even">
 <td><strong>Power index</strong> (Pro)</td>
-<td>Push × speed through the water.</td>
+<td>Push × strokes per second × speed through the water.</td>
 </tr>
 </tbody>
 </table></div>
@@ -637,7 +637,7 @@ footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:v
 </tbody>
 </table></div>
 <figure class="wide">
-<img src="img/manual/880c723043b2b556.jpg" width="1800" height="281" alt="The three stroke graphs." loading="lazy" decoding="async">
+<img src="img/manual/f3af318db1de343f.jpg" width="1800" height="281" alt="The three stroke graphs." loading="lazy" decoding="async">
 <figcaption aria-hidden="true">The three stroke graphs.</figcaption>
 </figure>
 </section>
@@ -969,7 +969,7 @@ footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:v
 </tr>
 <tr class="even">
 <td>Push</td>
-<td>Median push.</td>
+<td>Median push: how much each stroke drives the boat, with rate left out.</td>
 </tr>
 <tr class="odd">
 <td>Power index</td>
@@ -988,10 +988,6 @@ footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:v
 <td>Ratio of drive to recovery time.</td>
 </tr>
 <tr class="odd">
-<td>Push per stroke</td>
-<td>Speed added per drive, per kg, × 100. Independent of rate.</td>
-</tr>
-<tr class="even">
 <td>Yaw</td>
 <td>Rudderless boats only: side-to-side swing of the hull per stroke, °/s.</td>
 </tr>
@@ -1018,8 +1014,8 @@ footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:v
 <td>Push through the stroke for each rate band or piece; typical stroke in bold.</td>
 </tr>
 <tr class="odd">
-<td>Speed for your push</td>
-<td>Speed through the water against push, and each block’s deviation from the session’s curve.</td>
+<td>Speed for your work</td>
+<td>Speed through the water against push × strokes per second, and each block’s deviation from the session’s curve.</td>
 </tr>
 <tr class="even">
 <td>Where your speed came from</td>
@@ -1032,7 +1028,7 @@ footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:v
 </tbody>
 </table></div>
 <figure class="phone2">
-<img src="img/manual/21660c68e7329492.jpg" width="1100" height="1105" alt="The Strokes tab: rate and speed through the water, and stroke curves by rate." loading="lazy" decoding="async">
+<img src="img/manual/1627b6732f1d14a9.jpg" width="1100" height="1105" alt="The Strokes tab: rate and speed through the water, and stroke curves by rate." loading="lazy" decoding="async">
 <figcaption aria-hidden="true">The Strokes tab: rate and speed through the water, and stroke curves by rate.</figcaption>
 </figure>
 </section>
@@ -1401,6 +1397,10 @@ footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:v
 <td>On (warns if the phone’s adaptive brightness is off)</td>
 </tr>
 <tr class="odd">
+<td>Live screen direction</td>
+<td>Auto (Auto, Portrait, Landscape)</td>
+</tr>
+<tr class="even">
 <td>Lock to Strokeworks</td>
 <td>On</td>
 </tr>
@@ -1559,16 +1559,17 @@ footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:v
 <h2 data-number="10.3"><span class="header-section-number">10.3</span> Push</h2>
 <p>At steady speed the boat’s average acceleration over a stroke is zero however hard the crew pulls, because drag cancels the thrust. Push adds the drag back:</p>
 <p><span class="math display"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">p</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">fwd</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8641em;"></span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span></p>
-<p>where <span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">fwd</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> is the measured forward acceleration, <span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span></span> the boat’s speed and <span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span></span> the boat’s drag figure, learnt from its glides. The push number is the drive’s average force per kilogram of boat and crew, over the whole stroke cycle, × 100. No weights are needed; the masses cancel.</p>
-<p>Typical values in outrigger canoes: about <strong>45 easy, 60 steady, 90 and above hard</strong>. Hulls, mounts and crews differ, so compare a boat with itself. Push rises with rate, since more strokes per minute put in more force per second. <strong>Push per stroke</strong> (Strokes tab) does not divide by the stroke’s length, so it does not rise with rate.</p>
+<p>where <span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">fwd</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> is the measured forward acceleration, <span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span></span> the boat’s speed and <span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span></span> the boat’s drag figure, learnt from its glides. The push number is the area under <span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span> through the drive, × 100: how much that stroke drives the boat, per kilogram of boat and crew. A push of 100 is a stroke that would add 1 m/s with no drag. No weights are needed; the masses cancel.</p>
+<p>What counts as an easy or a hard push depends on the paddler, the boat and the mount, so there are no set levels. Compare your push with your own sessions in the same boat.</p>
+<p>Rate is not part of push. The same stroke taken more often reads the same push at a higher rate, so the two numbers show separately what each is doing: push is how much goes into each stroke, rate is how many strokes. If rate climbs and push drops, the strokes are getting weaker.</p>
 </section>
 <section id="power-index" class="level2" data-number="10.4">
 <h2 data-number="10.4"><span class="header-section-number">10.4</span> Power index (Pro)</h2>
-<p><span class="math display"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">water</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></span></p>
-<p>Push times speed through the water. It separates hard and easy work more widely than push and tracks heart rate closely.</p>
+<p><span class="math display"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.7936em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">60</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">spm</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord text mtight"><span class="mord mtight">water</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></span></p>
+<p>Push times strokes per second times speed through the water: everything the work adds up to. It separates hard and easy work more widely than push and tracks heart rate closely.</p>
 <div class="callout important">
 <p><span class="callout-title">Important</span></p>
-<p>The power index is not watts. The phone measures the hull, which the crew’s body movement also moves, so the index overstates true power, more so at high rate and in crew boats. Compare like boats only: about 170 is steady in an OC1; 300 and above is a V6 piece.</p>
+<p>The power index is not watts. The phone measures the hull, which the crew’s body movement also moves, so the index overstates true power, more so at high rate and in crew boats. Compare it with your own sessions in the same kind of boat.</p>
 </div>
 </section>
 <section id="flow" class="level2" data-number="10.5">
@@ -1583,7 +1584,7 @@ footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:v
 </section>
 <section id="pieces" class="level2" data-number="10.6">
 <h2 data-number="10.6"><span class="header-section-number">10.6</span> Pieces</h2>
-<p>Pieces are found after the session from push, which the current barely affects. The session’s push is split into an easy and a hard level; a piece is at least 30 s above the split, carried through short dips and buoy turns, and extended back and forward while push stays above the easy level, so the run-up is included. Short starts of 10–20 s are found too. Efforts before the first piece at under 60% of the pieces’ push are marked warm-up. If the hard level is not clearly above the easy one, the session was steady and no pieces are listed.</p>
+<p>Pieces are found after the session from effort (push × strokes per second), which the current barely affects. The session’s effort is split into an easy and a hard level; a piece is at least 30 s above the split, carried through short dips and buoy turns, and extended back and forward while effort stays above the easy level, so the run-up is included. Short starts of 10–20 s are found too. Efforts before the first piece at under 60% of the pieces’ effort are marked warm-up. If the hard level is not clearly above the easy one, the session was steady and no pieces are listed.</p>
 </section>
 <section id="calories" class="level2" data-number="10.7">
 <h2 data-number="10.7"><span class="header-section-number">10.7</span> Calories</h2>
@@ -1706,10 +1707,14 @@ footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:v
 <td>Wet the strap, check its battery, re-pair in <strong>Settings → Gear</strong>. Enable Nearby devices.</td>
 </tr>
 <tr class="odd">
+<td>Screen turns by itself, or goes back to portrait after unlocking</td>
+<td>Set <strong>Settings → On water → Live screen direction</strong> to Portrait or Landscape.</td>
+</tr>
+<tr class="even">
 <td>Can’t leave the app while recording</td>
 <td><strong>Lock to Strokeworks</strong> pins the app. Swipe up and hold, or hold Back and Recent apps.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Wrong boat on a session</td>
 <td>Edit the session and set the boat; results recompute.</td>
 </tr>
@@ -1717,7 +1722,7 @@ footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:v
 </table></div>
 <p>Report problems from <strong>Settings → App → Send feedback</strong>, or attach the session with <strong>Share → Send to the Strokeworks team</strong>.</p>
 </section>
-<footer><p>Strokeworks · User manual · app version 0.116.0 · hello@strokeworks.app</p></footer>
+<footer><p>Strokeworks · User manual · app version 0.118.0 · hello@strokeworks.app</p></footer>
 </main>
 <script>
 (function(){
