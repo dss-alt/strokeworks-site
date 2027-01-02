@@ -195,7 +195,10 @@ footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:v
   <li><a href="#you" id="toc-you"><span class="toc-section-number">8.4</span> You</a></li>
   <li><a href="#app" id="toc-app"><span class="toc-section-number">8.5</span> App</a></li>
   </ul></li>
-  <li><a href="#free-and-pro" id="toc-free-and-pro"><span class="toc-section-number">9</span> Free and Pro</a></li>
+  <li><a href="#free-and-pro" id="toc-free-and-pro"><span class="toc-section-number">9</span> Free and Pro</a>
+  <ul>
+  <li><a href="#getting-pro" id="toc-getting-pro"><span class="toc-section-number">9.1</span> Getting Pro</a></li>
+  </ul></li>
   <li><a href="#measurements" id="toc-measurements"><span class="toc-section-number">10</span> Measurements</a>
   <ul>
   <li><a href="#distance" id="toc-distance"><span class="toc-section-number">10.1</span> Distance and speed</a></li>
@@ -212,10 +215,10 @@ footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:v
 </nav>
 <main id="top">
 <header class="cover">
-  <div class="kicker">Strokeworks for Android · 0.118.0</div>
+  <div class="kicker">Strokeworks for Android · 0.119.0</div>
   <h1 class="title">User manual</h1>
   <p class="lede">Every screen, control and setting, and how each number is measured.</p>
-  <dl class="facts"><div><dt>12</dt><dd>chapters</dd></div><div><dt>22</dt><dd>pictures</dd></div><div><dt>28 min</dt><dd>to read</dd></div></dl>
+  <dl class="facts"><div><dt>12</dt><dd>chapters</dd></div><div><dt>22</dt><dd>pictures</dd></div><div><dt>29 min</dt><dd>to read</dd></div></dl>
 </header>
 <section id="overview" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Overview</h1>
@@ -429,7 +432,7 @@ footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:v
 </tr>
 <tr class="odd">
 <td>Delete account</td>
-<td>Deletes the backup, every session shared with the team from this account or phone, and the account. Sharing is switched off.</td>
+<td>Deletes the backup, every session shared with the team from this account or phone, any free Pro given to the account, and the account. A subscription is cancelled in Google Play. Sharing is switched off.</td>
 </tr>
 </tbody>
 </table></div>
@@ -1413,7 +1416,7 @@ footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:v
 </section>
 <section id="you" class="level2" data-number="8.4">
 <h2 data-number="8.4"><span class="header-section-number">8.4</span> You</h2>
-<p>Account and backup (<a href="#backup">Setup</a>), About you (age, weight, maximum heart rate, gender), and the share privacy zone (<a href="#sharing">Sharing</a>).</p>
+<p>Account and backup (<a href="#backup">Setup</a>), Strokeworks Pro (<a href="#free-and-pro">Free and Pro</a>), About you (age, weight, maximum heart rate, gender), and the share privacy zone (<a href="#sharing">Sharing</a>).</p>
 </section>
 <section id="app" class="level2" data-number="8.5">
 <h2 data-number="8.5"><span class="header-section-number">8.5</span> App</h2>
@@ -1454,25 +1457,21 @@ footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:v
 <td>Version, build, <strong>Check for updates</strong></td>
 </tr>
 <tr class="odd">
-<td>Preview as</td>
-<td>As released, Free, Pro</td>
-</tr>
-<tr class="even">
 <td>Feedback</td>
 <td>Email to hello@strokeworks.app with app and phone details filled in</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Your data</td>
 <td>Storage note and privacy policy</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Made with</td>
 <td>Data and imagery credits, open source licences</td>
 </tr>
 </tbody>
 </table></div>
 <figure class="phone2">
-<img src="img/manual/80d58b1921b3f936.jpg" width="1100" height="1107" alt="You and App tabs." loading="lazy" decoding="async">
+<img src="img/manual/ca3f9c111e1835fe.jpg" width="1100" height="1107" alt="You and App tabs." loading="lazy" decoding="async">
 <figcaption aria-hidden="true">You and App tabs.</figcaption>
 </figure>
 </section>
@@ -1480,10 +1479,6 @@ footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:v
 <section id="free-and-pro" class="level1" data-number="9">
 <h1 data-number="9"><span class="header-section-number">9</span> Free and Pro</h1>
 <p>Strokeworks is free, with no adverts. Pro adds deeper analysis.</p>
-<div class="callout note">
-<p><span class="callout-title">Note</span></p>
-<p>During the closed beta every feature is unlocked. <strong>Settings → App → Preview as</strong> shows the free or Pro app.</p>
-</div>
 <div class="table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -1537,9 +1532,40 @@ footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:v
 </table></div>
 <p>Pro features are always visible in the free app: locked options are greyed with a PRO stamp and open a description when tapped; locked cards show the paddler’s own data blurred; locked live layouts appear in the picker but are skipped by volume keys and swipes.</p>
 <figure class="phone2">
-<img src="img/manual/87be8a9eb67b305e.jpg" width="1100" height="803" alt="What Pro gives you, and the Strokes tab locked in the free app." loading="lazy" decoding="async">
+<img src="img/manual/d3c667ad8640a84a.jpg" width="1100" height="803" alt="What Pro gives you, and the Strokes tab locked in the free app." loading="lazy" decoding="async">
 <figcaption aria-hidden="true">What Pro gives you, and the Strokes tab locked in the free app.</figcaption>
 </figure>
+<section id="getting-pro" class="level2" data-number="9.1">
+<h2 data-number="9.1"><span class="header-section-number">9.1</span> Getting Pro</h2>
+<p>Tap anything marked PRO, or <strong>Settings → You → Get Pro</strong>. Pro is a Google Play subscription, by the year or by the month. The prices, and a free trial if Google Play offers you one, are shown before you buy. It renews by itself until you cancel in Google Play. Pro can’t be bought during a session.</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>In Settings → You → Strokeworks Pro</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Get Pro</td>
+<td>What Pro adds, and the prices</td>
+</tr>
+<tr class="even">
+<td>Already have Pro?</td>
+<td>Looks for a subscription on this phone’s Google Play account, and for Pro given to your signed-in account</td>
+</tr>
+<tr class="odd">
+<td>Pro</td>
+<td>For subscribers: opens Google Play to change or cancel. For free Pro: shows its last day</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pro works with no signal. If it ends during a session, it stays on until you finish. Your sessions, plans and courses are kept if Pro ends.</p>
+</section>
 </section>
 <section id="measurements" class="level1" data-number="10">
 <h1 data-number="10"><span class="header-section-number">10</span> Measurements</h1>
@@ -1722,7 +1748,7 @@ footer{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:v
 </table></div>
 <p>Report problems from <strong>Settings → App → Send feedback</strong>, or attach the session with <strong>Share → Send to the Strokeworks team</strong>.</p>
 </section>
-<footer><p>Strokeworks · User manual · app version 0.118.0 · hello@strokeworks.app</p></footer>
+<footer><p>Strokeworks · User manual · app version 0.119.0 · hello@strokeworks.app</p></footer>
 </main>
 <script>
 (function(){
