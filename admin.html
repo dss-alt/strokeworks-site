@@ -37,6 +37,11 @@
   .chart .dot { fill:var(--cta); }
   .legend { display:flex; gap:18px; font-size:.85rem; color:var(--muted); margin:4px 4px 0; }
   .legend i { display:inline-block; width:14px; height:10px; border-radius:2px; margin-right:6px; vertical-align:middle; }
+  .give { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; display:grid; gap:10px; margin-bottom:12px; }
+  .give label { font-size:.9rem; color:var(--muted); display:grid; gap:4px; }
+  .give textarea, .give select, .give input { font:inherit; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:8px 10px; width:100%; }
+  .give .two { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  td.email { overflow-wrap:anywhere; }
   #error { color:#C62828; }
   [hidden] { display:none !important; }
 </style>
@@ -74,6 +79,19 @@
   <h2>App versions, last 7 days</h2>
   <table><thead><tr><th>Version code</th><th class="n">Phones</th></tr></thead><tbody id="versions"></tbody></table>
 
+  <h2 id="pro">Free Pro</h2>
+  <form class="give" id="give">
+    <label>Google accounts, one per line. Use the address they sign in to Strokeworks with, dots and all.
+      <textarea id="emails" rows="3" required autocomplete="off" spellcheck="false"></textarea></label>
+    <div class="two">
+      <label>Why<select id="reason"><option value="tester">Tester</option><option value="ambassador">Ambassador</option><option value="team">Team</option></select></label>
+      <label>Last day (empty for no end)<input type="date" id="until"></label>
+    </div>
+    <div><button>Give Pro</button> <span class="muted" id="giveNote" role="status"></span></div>
+  </form>
+  <table><thead><tr><th>Account</th><th>Why</th><th>Last day</th><th></th></tr></thead><tbody id="grants"></tbody></table>
+  <p class="muted">Pro switches on when they sign in with Google in the app (Settings › You), or within a few hours if they already have. Giving Pro to an account again replaces what it had.</p>
+
   <p class="muted" id="testNote" hidden></p>
   <p class="muted">A phone counts once a day it opens the app, on any network. Installs that were never opened can't be counted. Phones on versions before 0.103 (code 149) only show up if they shared a session. Days are each phone's own date. Hover or tap a day on the graph for its numbers.</p>
 </div>
@@ -107,6 +125,7 @@ onAuthStateChanged(auth, (user) => {
   if (!user) return;
   $("who").textContent = user.email;
   load();
+  loadGrants();
   timer = setInterval(load, 60_000);
 });
 
@@ -182,8 +201,71 @@ async function testDevices(markers) {
   return out;
 }
 
+// Free Pro: grants/<email in lower case>/pro.json holds the reason and the last day. The Storage
+// rules let only the admin write them, and let each account read its own.
+const grantPath = (email) => `grants/${email}/pro.json`;
+const storage = async (path, options = {}) => {
+  const token = await auth.currentUser.getIdToken();
+  return fetch(`https://firebasestorage.googleapis.com/v0/b/${BUCKET}/o${path}`, { ...options, headers: { ...options.headers, Authorization: `Firebase ${token}` } });
+};
+
+function lastDayFor(reason) {
+  if (reason !== "tester") return "";
+  const d = new Date(); d.setFullYear(d.getFullYear() + 1);
+  return iso(d);
+}
+
+async function loadGrants() {
+  const body = $("grants");
+  const note = (text) => { body.innerHTML = `<tr><td colspan="4" class="muted"></td></tr>`; body.querySelector("td").textContent = text; };
+  try {
+    const names = (await list("grants/")).filter((n) => /^grants\/[^/]+\/pro\.json$/.test(n));
+    const grants = await Promise.all(names.map(async (name) => {
+      const r = await storage(`/${encodeURIComponent(name)}?alt=media`);
+      return { email: name.split("/")[1], ...(r.ok ? await r.json() : { reason: `couldn't read (${r.status})` }) };
+    }));
+    if (!grants.length) return note("Nobody yet");
+    body.replaceChildren(...grants.sort((a, b) => a.email.localeCompare(b.email)).map((g) => {
+      const tr = document.createElement("tr");
+      const ended = g.until && g.until < daysAgo(0);
+      for (const text of [g.email, g.reason, (g.until || "No end") + (ended ? " (ended)" : "")]) tr.insertCell().textContent = text;
+      tr.cells[0].className = "email";
+      const remove = document.createElement("button");
+      remove.className = "quiet"; remove.textContent = "Remove"; remove.setAttribute("aria-label", `Remove Pro from ${g.email}`);
+      remove.onclick = async () => {
+        if (!confirm(`Take free Pro away from ${g.email}?`)) return;
+        const r = await storage(`/${encodeURIComponent(grantPath(g.email))}`, { method: "DELETE" });
+        $("giveNote").textContent = r.ok || r.status === 404 ? `Removed ${g.email}` : `Firebase said ${r.status} removing ${g.email}`;
+        loadGrants();
+      };
+      tr.insertCell().append(remove);
+      return tr;
+    }));
+  } catch (e) { note(e.message); }
+}
+
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const daysAgo = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return iso(d); };
+
+$("until").value = lastDayFor("tester");
+$("reason").onchange = () => { $("until").value = lastDayFor($("reason").value); };
+$("give").onsubmit = async (event) => {
+  event.preventDefault();
+  const emails = [...new Set($("emails").value.toLowerCase().split(/[\s,;]+/).filter(Boolean))];
+  const wrong = emails.filter((e) => !/^[^@/]+@[^@/]+\.[^@/]+$/.test(e));
+  if (wrong.length) { $("giveNote").textContent = `Not an email address: ${wrong.join(", ")}`; return; }
+  const grant = { reason: $("reason").value, from: daysAgo(0), ...($("until").value && { until: $("until").value }) };
+  $("giveNote").textContent = "Saving…";
+  const failed = [];
+  for (const email of emails) {
+    const ok = await storage(`?uploadType=media&name=${encodeURIComponent(grantPath(email))}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(grant) })
+      .then((r) => r.ok, () => false);
+    if (!ok) failed.push(email);
+  }
+  $("emails").value = failed.join("\n");
+  $("giveNote").textContent = failed.length ? `Couldn't save ${failed.length} of ${emails.length}; they're still in the box` : `Pro given to ${emails.length} account${emails.length === 1 ? "" : "s"}`;
+  loadGrants();
+};
 
 // Running total of phones (by the day each was first seen) as a line, with each day's phones as bars.
 function drawInstalls(byDay, firstSeen) {
